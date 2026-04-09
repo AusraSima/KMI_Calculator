@@ -7,25 +7,25 @@
 			//KMI Skaičiuotuvas: Sukurkite KMI(Kūno Masės Indekso) skaičiuotuvą pagal vartotojo įvestį.
 
 			Console.WriteLine("Enter your weight in kilograms:");
-			float weight = GetFloat();
+			double weight = GetDouble();
 			Console.WriteLine("Enter your height in meters:");
-			float height = GetFloat();
-			float bmi = weight / (height * height);
+			double height = GetDouble();
+			double bmi = weight / (height * height);
 			Console.WriteLine($"Your BMI is: {bmi}");
 			GetResult(bmi);
 		}
 
-		public static void GetResult(float bmi)
+		public static void GetResult(double bmi)
 		{
 			switch (bmi)
 			{
-				case < 18.5f:
+				case < 18.5:
 					Console.WriteLine("Underweight");
 					break;
-				case >= 18.5f and < 25f:
+				case >= 18.5 and < 25:
 					Console.WriteLine("Normal weight");
 					break;
-				case >= 25f and < 30f:
+				case >= 25 and < 30:
 					Console.WriteLine("Overweight");
 					break;
 				default:
@@ -34,12 +34,12 @@
 			}
 		}
 
-		public static float GetFloat()
+		public static double GetDouble()
 		{
 			var value = Console.ReadLine();
 
-			if (!float.TryParse(value, out float number))
-				Console.WriteLine("Invalid value, must be a float number");
+			if (!double.TryParse(value, out double number))
+				Console.WriteLine("Invalid value, must be a double number");
 			return number;
 		}
 	}
